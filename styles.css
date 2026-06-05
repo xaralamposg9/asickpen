@@ -1,0 +1,260 @@
+/* ============================================================
+   Asickpen Tattoo — styles
+   Dark, gritty, high-contrast tattoo-studio aesthetic.
+   Near-black + bone white + a single oxblood-red accent.
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --bg:      #0c0c0e;   /* near black */
+  --bg-2:    #131318;   /* slightly lifted panel */
+  --panel:   #17171d;
+  --bone:    #ece7dd;   /* off-white text */
+  --bone-dim:#b8b2a8;
+  --muted:   #837d74;   /* secondary text */
+  --accent:  #c2362d;   /* oxblood red */
+  --accent-d:#8f231c;
+  --line:    rgba(236, 231, 221, 0.12);
+
+  --display: 'Oswald', Impact, sans-serif;     /* condensed, bold headings */
+  --type:    'Special Elite', monospace;        /* typewriter accent */
+  --body:    'Barlow', system-ui, sans-serif;   /* clean body */
+
+  --maxw: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--body);
+  font-weight: 400;
+  color: var(--bone);
+  background: var(--bg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, iframe { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+.section { padding: clamp(70px, 10vw, 140px) 0; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; text-transform: uppercase; }
+
+.kicker {
+  font-family: var(--type); font-size: 13px; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 16px;
+}
+.section-head { max-width: 640px; margin-bottom: 60px; }
+.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-head h2 { font-size: clamp(40px, 6.5vw, 84px); letter-spacing: 0.01em; }
+.section-note { margin-top: 16px; color: var(--muted); font-family: var(--body); text-transform: none; }
+
+/* ---------- 3. Grain overlay ---------- */
+.grain {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block; font-family: var(--display); font-weight: 600;
+  font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 14px 30px; cursor: pointer; border: 1.5px solid transparent;
+  transition: transform 0.25s var(--ease), background 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--accent); color: var(--bone); }
+.btn-solid:hover { background: var(--accent-d); }
+.btn-line { border-color: var(--bone); color: var(--bone); }
+.btn-line:hover { background: var(--bone); color: var(--bg); }
+.btn-block { width: 100%; }
+
+/* ---------- 5. Header ---------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 22px 0;
+  transition: background 0.4s var(--ease), padding 0.4s var(--ease), border-color 0.4s;
+  border-bottom: 1px solid transparent;
+}
+.site-header.scrolled {
+  background: rgba(12, 12, 14, 0.85); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); padding: 13px 0;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-word { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: 0.22em; color: var(--bone); }
+.brand-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; }
+.nav { display: flex; gap: 32px; }
+.nav a {
+  font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--bone-dim); position: relative; padding: 4px 0;
+  transition: color 0.3s;
+}
+.nav a:hover { color: var(--bone); }
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+  background: var(--accent); transition: width 0.35s var(--ease);
+}
+.nav a:hover::after { width: 100%; }
+.header-cta { padding: 10px 22px; }
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden;
+  background: var(--bg);
+}
+.hero-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(80% 60% at 70% 30%, rgba(194,54,45,0.20), transparent 60%),
+    radial-gradient(90% 80% at 10% 90%, rgba(194,54,45,0.08), transparent 60%),
+    linear-gradient(180deg, #0c0c0e, #0a0a0c);
+}
+.hero-content { position: relative; z-index: 2; padding: 130px 0 110px; max-width: 900px; }
+.hero-eyebrow { font-family: var(--type); font-size: 15px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 26px; }
+.hero-title { font-size: clamp(56px, 13vw, 170px); letter-spacing: 0.005em; }
+.hero-title span { display: block; }
+.hero-accent { color: var(--accent); -webkit-text-stroke: 0; }
+.hero-lead { max-width: 540px; font-size: clamp(16px, 2vw, 20px); color: var(--bone-dim); margin: 30px 0 40px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-scroll {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  font-family: var(--type); font-size: 13px; letter-spacing: 0.1em; color: var(--muted); z-index: 2;
+}
+
+/* ---------- 7. Marquee strip ---------- */
+.marquee { background: var(--accent); color: var(--bone); overflow: hidden; padding: 14px 0; }
+.marquee-track {
+  display: flex; gap: 28px; white-space: nowrap; width: max-content;
+  font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: 0.18em; text-transform: uppercase;
+  animation: scroll-x 26s linear infinite;
+}
+.marquee-track span { opacity: 0.95; }
+@keyframes scroll-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- 8. Work / portfolio ---------- */
+.work { background: var(--bg); }
+.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ptile {
+  position: relative; aspect-ratio: 4/5; overflow: hidden; background-size: cover; background-position: center;
+  display: flex; align-items: flex-end; border: 1px solid var(--line);
+}
+.ptile::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.75));
+  transition: background 0.4s;
+}
+.ptile figcaption {
+  position: relative; z-index: 2; padding: 22px; width: 100%;
+}
+.ptile figcaption span {
+  font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--bone);
+}
+.ptile:hover::before { background: linear-gradient(180deg, rgba(194,54,45,0.25) 0%, rgba(0,0,0,0.8)); }
+/* placeholder "scenes" — moody gradients; swap for real tattoo photos later */
+.ptile-1 { background-image: linear-gradient(150deg, #2a2a30, #0c0c0e); }
+.ptile-2 { background-image: linear-gradient(150deg, #3a1f1d, #0c0c0e); }
+.ptile-3 { background-image: linear-gradient(150deg, #20232a, #0c0c0e); }
+.ptile-4 { background-image: linear-gradient(150deg, #2c2622, #0c0c0e); }
+.ptile-5 { background-image: linear-gradient(150deg, #1c1c22, #0c0c0e); }
+.ptile-6 { background-image: linear-gradient(150deg, #34211f, #0c0c0e); }
+.work-note { margin-top: 22px; font-size: 14px; color: var(--muted); }
+.work-note a { color: var(--accent); }
+
+/* ---------- 9. About ---------- */
+.about { background: var(--bg-2); }
+.about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.about-media {
+  position: relative; aspect-ratio: 4/5; border: 1px solid var(--line);
+  background-image: linear-gradient(160deg, #26262d, #0c0c0e);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.about-media-label { font-family: var(--type); font-size: 12px; color: var(--muted); padding-bottom: 18px; }
+.about-text h2 { font-size: clamp(38px, 5.5vw, 70px); margin-bottom: 24px; }
+.about-text p { color: var(--bone-dim); margin-bottom: 18px; max-width: 52ch; }
+.about-text .lead { font-size: 20px; color: var(--bone); }
+.about-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.about-tags li {
+  font-family: var(--display); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid var(--line); padding: 8px 16px; color: var(--bone-dim);
+}
+
+/* ---------- 10. Process ---------- */
+.process { background: var(--bg); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step {
+  background: var(--panel); border: 1px solid var(--line); padding: 30px 26px 34px;
+  transition: transform 0.4s var(--ease), border-color 0.4s;
+}
+.step:hover { transform: translateY(-6px); border-color: var(--accent); }
+.step-num { font-family: var(--display); font-weight: 700; font-size: 40px; color: var(--accent); display: block; }
+.step h3 { font-size: 22px; margin: 12px 0 10px; letter-spacing: 0.06em; }
+.step p { font-size: 15px; color: var(--muted); }
+
+/* ---------- 11. Studio / book ---------- */
+.studio { background: var(--bg-2); }
+.studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.studio-info h2 { font-size: clamp(34px, 4.8vw, 60px); margin-bottom: 22px; }
+.studio-info .lead { color: var(--bone-dim); font-size: 18px; margin-bottom: 28px; max-width: 46ch; }
+.info-list { list-style: none; margin-bottom: 28px; }
+.info-list li { display: flex; gap: 22px; padding: 16px 0; border-top: 1px solid var(--line); }
+.info-list li:last-child { border-bottom: 1px solid var(--line); }
+.info-label { flex: none; width: 80px; font-family: var(--type); font-size: 12px; letter-spacing: 0.08em; color: var(--accent); padding-top: 4px; }
+.info-value { font-family: var(--display); font-size: 19px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--bone); }
+a.info-value { transition: color 0.3s; }
+a.info-value:hover { color: var(--accent); }
+.studio-actions { margin-bottom: 30px; }
+
+.enquiry { background: var(--panel); border: 1px solid var(--line); padding: 26px; }
+.form-title { font-family: var(--display); font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 16px; }
+.form-row { display: flex; gap: 12px; margin-bottom: 12px; }
+.enquiry input, .enquiry textarea {
+  flex: 1; width: 100%; font-family: var(--body); font-size: 15px; color: var(--bone);
+  background: var(--bg); border: 1px solid var(--line); padding: 12px 14px; resize: vertical;
+}
+.enquiry textarea { margin-bottom: 14px; }
+.enquiry input:focus, .enquiry textarea:focus { outline: none; border-color: var(--accent); }
+.form-hint { margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center; font-style: italic; }
+
+.studio-map { min-height: 460px; border: 1px solid var(--line); overflow: hidden; }
+.studio-map iframe { width: 100%; height: 100%; min-height: 460px; border: 0; filter: grayscale(1) invert(0.9) contrast(0.9); }
+
+/* ---------- 12. Footer ---------- */
+.site-footer { background: var(--bg); padding: 40px 0; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-brand { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: 0.22em; }
+.footer-tag { font-size: 13px; color: var(--muted); }
+.footer-ig { font-family: var(--display); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); transition: opacity 0.3s; }
+.footer-ig:hover { opacity: 0.7; }
+
+/* ---------- 13. Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.hero .reveal:nth-child(1) { transition-delay: 0.05s; }
+.hero .reveal:nth-child(2) { transition-delay: 0.15s; }
+.hero .reveal:nth-child(3) { transition-delay: 0.30s; }
+.hero .reveal:nth-child(4) { transition-delay: 0.45s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- 14. Responsive ---------- */
+@media (max-width: 940px) {
+  .nav { display: none; }
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid, .studio-grid { grid-template-columns: 1fr; gap: 40px; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 20px; }
+  .header-cta { display: none; }
+  .work-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .form-row { flex-direction: column; }
+}

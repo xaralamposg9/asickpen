@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!--
+  Asickpen Tattoo — draft one-page MOCKUP (static HTML)
+  Purpose: show the artist what he'd get, before building it in WordPress/Elementor.
+  Plain HTML5 + CSS3 + Vanilla JS. No frameworks.
+
+  Sections are kept clean and block-based on purpose, so they map neatly
+  onto Elementor sections/columns later if he says yes.
+
+  ADD REAL PHOTOS LATER: drop files in /images and see the "PHOTO GOES HERE" notes.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asickpen — Blackwork & Neo-Traditional Tattoo · Paphos, Cyprus</title>
+  <meta name="description"
+        content="Asickpen — custom blackwork and neo-traditional tattoo artist based in Paphos, Cyprus. Illustrative, bold, made to last. Book a session." />
+
+  <!-- Bold, gritty type for a tattoo studio: Oswald (condensed display),
+       Special Elite (typewriter accent), Barlow (clean body). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Special+Elite&display=swap"
+        rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Grain overlay for a gritty, inky texture -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Asickpen home">
+        <!-- Text wordmark for now. Swap for a real logo image in /images later. -->
+        <span class="brand-word">ASICKPEN</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#studio">Studio</a>
+      </nav>
+
+      <a href="#studio" class="btn btn-solid header-cta">Book</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-content">
+      <p class="hero-eyebrow reveal">Tattoo Studio · Paphos, Cyprus</p>
+      <h1 class="hero-title">
+        <span class="reveal">Bold lines.</span>
+        <span class="reveal hero-accent">Blackwork soul.</span>
+      </h1>
+      <p class="hero-lead reveal">
+        Custom blackwork &amp; neo-traditional tattoos — illustrative, deliberate, and made to last.
+        Every piece drawn for the person who wears it.
+      </p>
+      <div class="hero-cta reveal">
+        <a href="#studio" class="btn btn-solid">Book a session</a>
+        <a href="#work" class="btn btn-line">View the work</a>
+      </div>
+    </div>
+    <span class="hero-scroll reveal" aria-hidden="true">scroll ↓</span>
+  </section>
+
+  <!-- ===================== MARQUEE STRIP ===================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Blackwork</span><span>•</span><span>Neo-Traditional</span><span>•</span><span>Illustrative</span><span>•</span><span>Linework</span><span>•</span><span>Custom Design</span><span>•</span>
+      <span>Blackwork</span><span>•</span><span>Neo-Traditional</span><span>•</span><span>Illustrative</span><span>•</span><span>Linework</span><span>•</span><span>Custom Design</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- ===================== WORK / PORTFOLIO ===================== -->
+  <section class="work section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Selected Work</p>
+        <h2 class="reveal">The Portfolio</h2>
+        <p class="section-note reveal">A look at the style — bold black, fine linework, and illustrative neo-traditional pieces.</p>
+      </div>
+
+      <!-- PHOTO GOES HERE: replace each tile background in styles.css, e.g.
+           .ptile-1 { background-image: url('images/tattoo-1.jpg'); } -->
+      <div class="work-grid">
+        <figure class="ptile ptile-1 reveal"><figcaption><span>Blackwork</span></figcaption></figure>
+        <figure class="ptile ptile-2 reveal"><figcaption><span>Neo-Traditional</span></figcaption></figure>
+        <figure class="ptile ptile-3 reveal"><figcaption><span>Fine Linework</span></figcaption></figure>
+        <figure class="ptile ptile-4 reveal"><figcaption><span>Illustrative</span></figcaption></figure>
+        <figure class="ptile ptile-5 reveal"><figcaption><span>Custom Sleeve</span></figcaption></figure>
+        <figure class="ptile ptile-6 reveal"><figcaption><span>Flash Designs</span></figcaption></figure>
+      </div>
+      <p class="work-note">Portfolio images to be supplied by the artist — pulled from <a href="https://www.instagram.com/asickpen/" target="_blank" rel="noopener">@asickpen</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="about section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-media reveal" aria-hidden="true">
+        <!-- PHOTO GOES HERE: a portrait of the artist or a hero tattoo shot.
+             .about-media { background-image: url('images/artist.jpg'); } -->
+        <span class="about-media-label">Portrait / signature piece</span>
+      </div>
+      <div class="about-text">
+        <p class="kicker">The Artist</p>
+        <h2 class="reveal">Ink with intention</h2>
+        <p class="reveal lead">
+          Asickpen is a Paphos-based tattoo artist working in bold blackwork and illustrative
+          neo-traditional styles — clean lines, strong contrast, and designs built to age well.
+        </p>
+        <p class="reveal">
+          Every tattoo starts as a conversation and a custom drawing. No copy-paste flash off a wall
+          unless you want it — just artwork made for your body and your story. Also guest-spotting with
+          Jackal Tattoo in Athens.
+        </p>
+        <ul class="about-tags reveal">
+          <li>Blackwork</li>
+          <li>Neo-Traditional</li>
+          <li>Illustrative</li>
+          <li>Custom only</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESS ===================== -->
+  <section class="process section" id="process">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">How it works</p>
+        <h2 class="reveal">From idea to ink</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step-num">01</span>
+          <h3>Consultation</h3>
+          <p>Send your idea, references and placement. We talk size, style and budget.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">02</span>
+          <h3>Custom design</h3>
+          <p>I draw a one-off piece made for you. We refine it together until it's right.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">03</span>
+          <h3>The session</h3>
+          <p>Clean, professional, single-use needles. We take the time it needs.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">04</span>
+          <h3>Aftercare</h3>
+          <p>You leave with clear aftercare so your tattoo heals bold and crisp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STUDIO / BOOK ===================== -->
+  <section class="studio section" id="studio">
+    <div class="wrap studio-grid">
+      <div class="studio-info">
+        <p class="kicker">Book a session</p>
+        <h2 class="reveal">Let's make something permanent</h2>
+        <p class="reveal lead">Booking is by appointment. The fastest way to reach me is a DM on Instagram with your idea.</p>
+
+        <ul class="info-list">
+          <li class="reveal"><span class="info-label">Where</span><span class="info-value">Paphos, Cyprus — by appointment</span></li>
+          <li class="reveal"><span class="info-label">Follow</span><a class="info-value" href="https://www.instagram.com/asickpen/" target="_blank" rel="noopener">@asickpen</a></li>
+          <li class="reveal"><span class="info-label">Guest</span><span class="info-value">Jackal Tattoo · Athens</span></li>
+        </ul>
+
+        <div class="studio-actions reveal">
+          <a href="https://www.instagram.com/asickpen/" target="_blank" rel="noopener" class="btn btn-solid">Book via Instagram</a>
+        </div>
+
+        <!-- Demo enquiry form — not connected yet. -->
+        <form class="enquiry" onsubmit="return false;" aria-label="Tattoo enquiry">
+          <p class="form-title">Or send an enquiry</p>
+          <div class="form-row">
+            <input type="text" placeholder="Name" />
+            <input type="text" placeholder="Idea / placement" />
+          </div>
+          <textarea rows="3" placeholder="Tell me about your tattoo idea, size and references…"></textarea>
+          <button type="submit" class="btn btn-line btn-block">Send enquiry</button>
+          <p class="form-hint">Demo form — not yet connected.</p>
+        </form>
+      </div>
+
+      <div class="studio-map reveal">
+        <iframe
+          title="Paphos, Cyprus map"
+          src="https://maps.google.com/maps?q=Paphos%20Cyprus&t=&z=12&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">ASICKPEN</span>
+      <span class="footer-tag">Blackwork &amp; Neo-Traditional Tattoo · Paphos, Cyprus</span>
+      <a href="https://www.instagram.com/asickpen/" target="_blank" rel="noopener" class="footer-ig">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
